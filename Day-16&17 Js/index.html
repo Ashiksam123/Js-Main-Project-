@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Main Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="chat-box"></div>
+  <input type="text" id="message-input" placeholder="Type a message..." />
+  <button id="send-btn">Send</button>
+
+  <!-- mp-2 -->
+   <div id="drop-area">Drag & Drop Files Here</div>
+  <div id="file-info"></div>
+  <img id="preview" src="" alt="" />
+  <div id="progress-container"><div id="progress-bar"></div></div>
+
+  <!-- mp-4 image slider -->
+   <div id="slider">
+    <div id="slides">
+      <img src="images/IMG_20250824_194952_029.jpg" class="active" alt="Slide 1">
+      <img src="images/IMG_20250824_195106_608.jpg" alt="Slide 2">
+      <img src="images/IMG_20250824_195115_947.jpg" alt="Slide 3">
+      <img src="images/IMG_20250824_195117_459.jpg" alt="Slide 4">
+    </div>
+    <button id="prev" class="nav-btn">⏮️</button>
+    <button id="next" class="nav-btn">⏭️</button>
+  </div>
+  <div id="thumbnails">
+    <img src="images/IMG_20250824_194952_029.jpg" class="active" data-index="0">
+    <img src="images/IMG_20250824_195106_608.jpg" data-index="1">
+    <img src="images/IMG_20250824_195115_947.jpg" data-index="2">
+    <img src="images/IMG_20250824_195117_459.jpg" data-index="3">
+  </div>
+
+  <!-- mp-5 -->
+    <h2>Loan EMI Calculator</h2>
+  <input type="number" id="amount" placeholder="Loan Amount (₹)" />
+  <input type="number" id="interest" placeholder="Annual Interest (%)" step="0.01" />
+  <input type="number" id="years" placeholder="Loan Tenure (Years)" />
+  <br>
+  <button onclick="calculateEMI()">Calculate EMI</button>
+
+  <div id="result"></div>
+
+  <!-- mp-6 toogle dark mode -->
+   <button id="toggle-btn">Toggle Dark Mode</button>
+
+   <!-- mp-7 -->
+    <h2>Student Management System</h2>
+
+  <!-- Input fields -->
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="age" placeholder="Age">
+  <input type="text" id="class" placeholder="Class">
+  <input type="text" id="grade" placeholder="Grade">
+  <button onclick="addStudent()">Add Student</button>
+
+  <!-- Search -->
+  <input type="text" id="search" placeholder="Search by name" onkeyup="searchStudent()">
+
+  <!-- Table -->
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Class</th>
+        <th>Grade</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- mp-8 -->
+   <h2>Task Manager / To-Do List</h2>
+
+  <!-- Task Input -->
+  <input type="text" id="taskName" placeholder="Task Name">
+  <select id="category">
+    <option value="Work">Work</option>
+    <option value="Personal">Personal</option>
+    <option value="Study">Study</option>
+  </select>
+  <input type="date" id="dueDate">
+  <button onclick="addTask()">Add Task</button>
+
+  <!-- Filter -->
+  <select id="filter" onchange="filterTasks()">
+    <option value="all">All</option>
+    <option value="completed">Completed</option>
+    <option value="pending">Pending</option>
+  </select>
+
+  <!-- Task Table -->
+  <table id="taskTable">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Category</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- mp-9 -->
+   <h2>Online Bookstore Management System</h2>
+
+  <!-- Search & Filter -->
+  <input type="text" id="search" placeholder="Search by title or author" onkeyup="searchBooks()">
+  <select id="categoryFilter" onchange="filterBooks()">
+    <option value="all">All Categories</option>
+    <option value="Fiction">Fiction</option>
+    <option value="Non-Fiction">Non-Fiction</option>
+    <option value="Science">Science</option>
+    <option value="History">History</option>
+  </select>
+  <input type="number" id="minPrice" placeholder="Min Price" onchange="filterBooks()">
+  <input type="number" id="maxPrice" placeholder="Max Price" onchange="filterBooks()">
+
+  <!-- Book Table -->
+  <table id="bookTable">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Cart -->
+  <h3>Shopping Cart</h3>
+  <ul id="cart"></ul>
+
+  <!-- mp-10 -->
+   <h2>Employee Attendance Management System</h2>
+
+  <!-- Add Employee -->
+  <input type="text" id="name" placeholder="Name">
+  <input type="text" id="id" placeholder="Employee ID">
+  <input type="text" id="department" placeholder="Department">
+  <button onclick="addEmployee()">Add Employee</button>
+
+  <!-- Filters -->
+  <select id="deptFilter" onchange="filterEmployees()">
+    <option value="all">All Departments</option>
+    <option value="HR">HR</option>
+    <option value="IT">IT</option>
+    <option value="Finance">Finance</option>
+  </select>
+  <select id="statusFilter" onchange="filterEmployees()">
+    <option value="all">All Status</option>
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+  </select>
+
+  <!-- Sort -->
+  <button onclick="sortByName()">Sort by Name</button>
+  <button onclick="sortByAttendance()">Sort by Attendance Count</button>
+
+  <!-- Employee Table -->
+  <table id="employeeTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>ID</th>
+        <th>Department</th>
+        <th>Status</th>
+        <th>Attendance Count</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
